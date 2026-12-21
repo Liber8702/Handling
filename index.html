@@ -49,8 +49,8 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 12px;
       gap: 8px;
+      margin-bottom: 12px;
     }
 
     h1 {
@@ -109,7 +109,7 @@
       border-color: var(--primary);
     }
 
-    button.add-btn {
+    .add-btn {
       background: var(--primary);
       color: white;
       border: none;
@@ -121,7 +121,7 @@
       white-space: nowrap;
     }
 
-    button.add-btn:hover {
+    .add-btn:hover {
       background: var(--primary-hover);
     }
 
@@ -195,9 +195,9 @@
     li {
       background: var(--card);
       border: 1px solid var(--border);
-      padding: 12px 14px;
+      padding: 11px 13px;
       border-radius: 12px;
-      margin-bottom: 8px;
+      margin-bottom: 7px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -206,7 +206,7 @@
     }
 
     li.checked {
-      opacity: 0.55;
+      opacity: 0.5;
     }
 
     li.checked .item-name {
@@ -214,30 +214,25 @@
       color: var(--muted);
     }
 
-    /* Vareinformasjon */
-    .item-info {
-      display: contents;
-    }
-
     .checkbox-wrapper {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 11px;
       flex: 1;
       cursor: pointer;
       min-width: 0;
     }
 
     .item-name {
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
+      overflow-wrap: anywhere;
+      font-size: 0.96rem;
+      line-height: 1.3;
     }
 
     input[type="checkbox"] {
       appearance: none;
-      width: 24px;
-      height: 24px;
+      width: 23px;
+      height: 23px;
       border: 2px solid var(--muted);
       border-radius: 7px;
       display: grid;
@@ -251,7 +246,6 @@
     input[type="checkbox"]:checked {
       background: var(--primary);
       border-color: var(--primary);
-      transform: scale(1.08);
     }
 
     input[type="checkbox"]:checked::before {
@@ -261,49 +255,13 @@
       font-size: 15px;
     }
 
-    .cat-badge {
-      background: var(--bg);
-      color: var(--muted);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 4px 6px;
-      font-size: 0.75rem;
-      cursor: pointer;
-      max-width: 110px;
-    }
-
-    .qty-controls {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      flex-shrink: 0;
-    }
-
-    .qty-btn {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      color: var(--text);
-      width: 26px;
-      height: 26px;
-      border-radius: 6px;
-      cursor: pointer;
-      font-weight: bold;
-    }
-
-    .qty-num {
-      font-size: 0.9rem;
-      min-width: 18px;
-      text-align: center;
-      font-weight: 600;
-    }
-
     .del-btn {
       background: none;
       border: none;
       color: var(--danger);
-      font-size: 1.1rem;
+      font-size: 1rem;
       cursor: pointer;
-      padding: 4px 6px;
+      padding: 6px;
       flex-shrink: 0;
     }
 
@@ -315,6 +273,7 @@
       border-radius: 8px;
       font-size: 0.85rem;
       cursor: pointer;
+      white-space: nowrap;
     }
 
     .clear-btn:hover {
@@ -322,9 +281,8 @@
       border-color: var(--danger);
     }
 
-    /* KOMPAKT MOBILVISNING */
+    /* Kompakt mobilvisning */
     @media (max-width: 480px) {
-
       body {
         padding: 14px 10px 60px;
       }
@@ -334,77 +292,31 @@
       }
 
       li {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) auto auto;
-        grid-template-areas: "info quantity delete";
-        align-items: center;
-        gap: 8px;
-        padding: 9px 10px;
-        min-height: 58px;
-      }
-
-      .item-info {
-        grid-area: info;
-        display: flex;
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 3px;
-        min-width: 0;
+        padding: 10px 11px;
+        min-height: 45px;
+        gap: 6px;
       }
 
       .checkbox-wrapper {
-        width: 100%;
-        flex: none;
         gap: 9px;
       }
 
       .item-name {
-        white-space: normal;
-        overflow-wrap: anywhere;
         font-size: 0.94rem;
-        line-height: 1.2;
-      }
-
-      .cat-badge {
-        max-width: calc(100% - 32px);
-        width: auto;
-        margin-left: 33px;
-        padding: 0;
-        border: none;
-        background: transparent;
-        font-size: 0.68rem;
-        color: var(--muted);
-      }
-
-      .qty-controls {
-        grid-area: quantity;
-        gap: 5px;
-      }
-
-      .qty-btn {
-        width: 28px;
-        height: 28px;
-        font-size: 1rem;
-      }
-
-      .qty-num {
-        min-width: 16px;
-        font-size: 0.85rem;
       }
 
       .del-btn {
-        grid-area: delete;
-        font-size: 0.95rem;
-        padding: 4px;
+        font-size: 0.9rem;
+        padding: 5px;
       }
 
       .category-title {
-        margin-top: 18px;
+        margin-top: 17px;
       }
 
       .clear-btn {
-        font-size: 0.78rem;
-        padding: 6px 9px;
+        font-size: 0.76rem;
+        padding: 6px 8px;
       }
 
       .search-box {
@@ -415,8 +327,8 @@
         padding: 12px;
       }
 
-      button.add-btn {
-        padding: 0 14px;
+      .add-btn {
+        padding: 0 13px;
         font-size: 14px;
       }
     }
@@ -483,25 +395,28 @@
 
     const ORDBOK = {
       "🥩 Fisk og kjøtt": [
-        "kylling", "kjøttdeig", "karbonadedeig", "laks", "torsk",
-        "sei", "ørret", "reker", "bacon", "skinke", "pølse",
-        "biff", "kotelett", "svin", "storfe", "lam", "fiskekake",
-        "fiskepudding", "makrell", "tunfisk", "leverpostei",
-        "salami", "servelat", "kalkun"
+        "kylling", "kjøttdeig", "karbonadedeig", "laks",
+        "torsk", "sei", "ørret", "reker", "bacon",
+        "skinke", "pølse", "biff", "kotelett", "svin",
+        "storfe", "lam", "fiskekake", "fiskepudding",
+        "makrell", "tunfisk", "leverpostei", "salami",
+        "servelat", "kalkun"
       ],
 
       "🥦 Grønnsaker": [
-        "agurk", "tomat", "potet", "løk", "hvitløk", "gulrot",
-        "salat", "paprika", "avokado", "brokkoli", "blomkål",
-        "spinat", "squash", "aubergine", "sopp", "champignon",
-        "mais", "purre", "selleri", "ingefær", "chili", "kål",
-        "sukkererter", "reddik"
+        "agurk", "tomat", "potet", "løk", "hvitløk",
+        "gulrot", "salat", "paprika", "avokado",
+        "brokkoli", "blomkål", "spinat", "squash",
+        "aubergine", "sopp", "champignon", "mais",
+        "purre", "selleri", "ingefær", "chili",
+        "kål", "sukkererter", "reddik"
       ],
 
       "🍎 Frukt": [
-        "eple", "banan", "appelsin", "pære", "druer", "kiwi",
-        "mango", "ananas", "melon", "vannmelon", "klementin",
-        "mandarin", "sitron", "lime", "fersken", "nektarin", "plomme"
+        "eple", "banan", "appelsin", "pære", "druer",
+        "kiwi", "mango", "ananas", "melon", "vannmelon",
+        "klementin", "mandarin", "sitron", "lime",
+        "fersken", "nektarin", "plomme"
       ],
 
       "🫐 Bær": [
@@ -510,10 +425,10 @@
       ],
 
       "🥛 Meieri": [
-        "melk", "ost", "hvitost", "brunost", "smør", "margarin",
-        "yoghurt", "rømme", "fløte", "kremfløte", "matfløte",
-        "skyr", "kesam", "cottage cheese", "kefir", "biola",
-        "creme fraiche"
+        "melk", "ost", "hvitost", "brunost", "smør",
+        "margarin", "yoghurt", "rømme", "fløte",
+        "kremfløte", "matfløte", "skyr", "kesam",
+        "cottage cheese", "kefir", "biola", "creme fraiche"
       ],
 
       "🍕 Halvfabrikata": [
@@ -524,10 +439,11 @@
       ],
 
       "🍫 Godteri/kos": [
-        "sjokolade", "godteri", "smågodt", "potetgull", "chips",
-        "is", "iskrem", "kjeks", "kake", "bolle", "brus",
-        "cola", "pepsi", "fanta", "solo", "snop", "lakris",
-        "vingummi", "popcorn", "nøtter", "ostepop", "kvikk lunsj"
+        "sjokolade", "godteri", "smågodt", "potetgull",
+        "chips", "is", "iskrem", "kjeks", "kake", "bolle",
+        "brus", "cola", "pepsi", "fanta", "solo", "snop",
+        "lakris", "vingummi", "popcorn", "nøtter",
+        "ostepop", "kvikk lunsj"
       ]
     };
 
@@ -579,6 +495,7 @@
 
       const totalt = varer.length;
       const kjopt = varer.filter(v => v.kjopt).length;
+
       const prosent = totalt === 0
         ? 0
         : Math.round((kjopt / totalt) * 100);
@@ -607,6 +524,7 @@
         const title = document.createElement('div');
         title.className = 'category-title';
         title.textContent = kat;
+
         container.appendChild(title);
 
         const ul = document.createElement('ul');
@@ -619,49 +537,16 @@
             li.classList.add('checked');
           }
 
-          const katValg = KATEGORIER.map(k =>
-            `<option value="${k}" ${
-              k === vare.kategori ? 'selected' : ''
-            }>${k}</option>`
-          ).join('');
-
           li.innerHTML = `
-            <div class="item-info">
-
-              <label class="checkbox-wrapper">
-                <input
-                  type="checkbox"
-                  ${vare.kjopt ? 'checked' : ''}
-                  onchange="byttStatus(${vare.originalIndex})"
-                >
-                <span class="item-name">${vare.navn}</span>
-              </label>
-
-              <select
-                class="cat-badge"
-                onchange="endreKategori(${vare.originalIndex}, this.value)"
-                title="Trykk for å endre kategori"
+            <label class="checkbox-wrapper">
+              <input
+                type="checkbox"
+                ${vare.kjopt ? 'checked' : ''}
+                onchange="byttStatus(${vare.originalIndex})"
               >
-                ${katValg}
-              </select>
 
-            </div>
-
-            <div class="qty-controls">
-              <button
-                class="qty-btn"
-                onclick="endreAntall(${vare.originalIndex}, -1)"
-                type="button"
-              >−</button>
-
-              <span class="qty-num">${vare.antall}</span>
-
-              <button
-                class="qty-btn"
-                onclick="endreAntall(${vare.originalIndex}, 1)"
-                type="button"
-              >+</button>
-            </div>
+              <span class="item-name"></span>
+            </label>
 
             <button
               class="del-btn"
@@ -670,6 +555,9 @@
               type="button"
             >✕</button>
           `;
+
+          // Sett varenavn som tekst, ikke HTML.
+          li.querySelector('.item-name').textContent = vare.navn;
 
           ul.appendChild(li);
         });
@@ -716,7 +604,9 @@
       );
 
       if (eksisterende) {
-        eksisterende.antall += 1;
+        // Beholder eldre data, men antall vises ikke lenger.
+        eksisterende.antall =
+          (eksisterende.antall || 1) + 1;
       } else {
         varer.push({
           navn: nokkel,
@@ -729,18 +619,6 @@
       vareInput.value = '';
 
       document.getElementById('liveForslag').innerHTML = '';
-
-      lagreOgVis();
-    }
-
-    function endreKategori(index, nyKategori) {
-      const vareNavn = varer[index].navn;
-
-      varer[index].kategori = nyKategori;
-
-      if (historikk[vareNavn]) {
-        historikk[vareNavn].kategori = nyKategori;
-      }
 
       lagreOgVis();
     }
@@ -811,15 +689,6 @@
 
     function byttStatus(index) {
       varer[index].kjopt = !varer[index].kjopt;
-      lagreOgVis();
-    }
-
-    function endreAntall(index, delta) {
-      varer[index].antall = Math.max(
-        1,
-        varer[index].antall + delta
-      );
-
       lagreOgVis();
     }
 
