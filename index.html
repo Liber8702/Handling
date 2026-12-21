@@ -1,4 +1,3 @@
-html
 <!DOCTYPE html>
 <html lang="no">
 <head>
@@ -45,7 +44,6 @@ html
     .progress-bar { background: var(--primary); height: 100%; width: 0%; transition: width 0.3s ease; }
     .stats { font-size: 0.85rem; color: var(--muted); margin-top: 6px; display: flex; justify-content: space-between; }
 
-    /* Rent skrivefelt uten meny */
     .search-box {
       background: var(--card);
       padding: 12px;
@@ -77,7 +75,6 @@ html
     }
     button.add-btn:hover { background: var(--primary-hover); }
 
-    /* Autofullfør-forslag mens du skriver */
     .suggestions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
     .suggestion-btn {
       background: rgba(16, 185, 129, 0.12);
@@ -91,7 +88,6 @@ html
     }
     .suggestion-btn:hover { background: var(--primary); color: white; }
 
-    /* Favoritter */
     .favorites-label { font-size: 0.75rem; color: var(--muted); margin: 12px 0 6px; display: block; }
     .chips { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; }
     .chip {
@@ -106,7 +102,6 @@ html
     }
     .chip:hover { border-color: var(--primary); }
 
-    /* Kategorier og vareliste */
     .category-title {
       font-size: 0.85rem;
       text-transform: uppercase;
@@ -158,7 +153,6 @@ html
       font-size: 15px;
     }
 
-    /* Diskret kategori-velger på selve varen for opplæring */
     .cat-badge {
       background: var(--bg);
       color: var(--muted);
@@ -167,7 +161,7 @@ html
       padding: 4px 6px;
       font-size: 0.75rem;
       cursor: pointer;
-      max-width: 105px;
+      max-width: 110px;
     }
 
     .qty-controls { display: flex; align-items: center; gap: 5px; }
@@ -201,7 +195,7 @@ html
   <header>
     <div class="top-bar">
       <h1>🛒 Handleliste</h1>
-      <button class="clear-btn" onclick="fjernKjopte()">Rydd avkryssede</button>
+      <button class="clear-btn" id="clearBtn">Rydd avkryssede</button>
     </div>
     <div class="progress-container">
       <div class="progress-bar" id="progressBar"></div>
@@ -214,15 +208,8 @@ html
 
   <div class="search-box">
     <div class="input-row">
-      <input 
-        type="text" 
-        id="vareInput" 
-        placeholder="Skriv inn vare (f.eks. laks, blåbær, melk)..." 
-        autocomplete="off"
-        oninput="visForslag()"
-        onkeypress="if(event.key==='Enter') leggTil()"
-      >
-      <button class="add-btn" onclick="leggTil()">Legg til</button>
+      <input type="text" id="vareInput" placeholder="Skriv inn vare (f.eks. laks, blåbær)..." autocomplete="off">
+      <button class="add-btn" id="addBtn">Legg til</button>
     </div>
     <div id="liveForslag" class="suggestions"></div>
     <div id="favorittSeksjon" style="display:none;">
@@ -232,7 +219,6 @@ html
   </div>
 
   <div id="listeContainer"></div>
-
   <script>
     const KATEGORIER = [
       "🥩 Fisk og kjøtt",
@@ -256,25 +242,23 @@ html
     };
 
     let varer = JSON.parse(localStorage.getItem('minHandlelisteV2')) || [];
-    // Historikk lagres som: { "Melk": { antall: 4, kategori: "🥛 Meieri" } }
     let historikk = JSON.parse(localStorage.getItem('vareHistorikkV2')) || {};
 
+    const vareInput = document.getElementById('vareInput');
+    const addBtn = document.getElementById('addBtn');
+    const clearBtn = document.getElementById('clearBtn');
+
     function gjettKategori(navn) {
-      // 1. Sjekk om brukeren har lært nettsiden denne varen før
       const lagretNokkel = Object.keys(historikk).find(k => k.toLowerCase() === navn.toLowerCase());
       if (lagretNokkel && historikk[lagretNokkel].kategori) {
         return historikk[lagretNokkel].kategori;
       }
-
-      // 2. Sjekk mot innebygd ordbok
       const tekst = navn.toLowerCase();
       for (const [kategori, nokkelord] of Object.entries(ORDBOK)) {
         if (nokkelord.some(ord => tekst.includes(ord))) {
           return kategori;
         }
       }
-
-      // 3. Alt annet havner i Misc
       return "📦 Misc";
     }
 
@@ -285,132 +269,169 @@ html
       const container = document.getElementById('listeContainer');
       container.innerHTML = '';
 
-      // Oppdater fremdriftsmåler
       const totalt = varer.length;
       const kjopt = varer.filter(v => v.kjopt).length;
-Du har sendt
-const prosent = totalt === 0 ? 0 : Math.round((kjopt / totalt) * 100);
-document.getElementById('progressBar').style.width = prosent + '%';
-document.getElementById('statusText').textContent = ${kjopt} av ${totalt} varer i kurven;
-document.getElementById('prosentText').textContent = ${prosent}%;
-// Vis kategoriene i fast rekkefølge (kun de som har varer i seg)
-KATEGORIER.forEach(kat => {
-const gruppeVarer = varer
-.map((v, index) => ({ ...v, originalIndex: index }))
-.filter(v => v.kategori === kat)
-.sort((a, b) => a.kjopt - b.kjopt);
-if (gruppeVarer.length === 0) return;
-const title = document.createElement('div');
-title.className = 'category-title';
-title.textContent = kat;
-container.appendChild(title);
-const ul = document.createElement('ul');
-gruppeVarer.forEach(vare => {
-const li = document.createElement('li');
-if (vare.kjopt) li.classList.add('checked');
-const katValg = KATEGORIER.map(k =>
-<option value="${k}" ${k === vare.kategori ? 'selected' : ''}>${k}</option>
-).join('');
-li.innerHTML = `
-${katValg}
+      const prosent = totalt === 0 ? 0 : Math.round((kjopt / totalt) * 100);
+      document.getElementById('progressBar').style.width = prosent + '%';
+      document.getElementById('statusText').textContent = ${kjopt} av ${totalt} varer i kurven;
+      document.getElementById('prosentText').textContent = ${prosent}%;
 
+      KATEGORIER.forEach(kat => {
+        const gruppeVarer = varer
+          .map((v, index) => ({ ...v, originalIndex: index }))
+          .filter(v => v.kategori === kat)
+          .sort((a, b) => a.kjopt - b.kjopt);
 
--
-${vare.antall}
-+
+        if (gruppeVarer.length === 0) return;
 
-✕
-`;
-ul.appendChild(li);
-});
-container.appendChild(ul);
-});
-oppdaterFavoritter();
-}
-function leggTil(valgtNavn = null) {
-const input = document.getElementById('vareInput');
-const raaTekst = valgtNavn || input.value.trim();
-if (!raaTekst) return;
-const navn = raaTekst.charAt(0).toUpperCase() + raaTekst.slice(1);
-const nokkel = Object.keys(historikk).find(k => k.toLowerCase() === navn.toLowerCase()) || navn;
-const kategori = gjettKategori(nokkel);
-// Oppdater historikk og husk kategori
-if (!historikk[nokkel]) {
-historikk[nokkel] = { antall: 1, kategori };
-} else {
-historikk[nokkel].antall += 1;
-historikk[nokkel].kategori = kategori;
-}
-const eksisterende = varer.find(v => v.navn.toLowerCase() === nokkel.toLowerCase() && !v.kjopt);
-if (eksisterende) {
-eksisterende.antall += 1;
-} else {
-varer.push({ navn: nokkel, kategori, antall: 1, kjopt: false });
-}
-input.value = '';
-document.getElementById('liveForslag').innerHTML = '';
-lagreOgVis();
-}
-function endreKategori(index, nyKategori) {
-const vareNavn = varer[index].navn;
-varer[index].kategori = nyKategori;
-// Lær denne kategorien til neste gang du legger til samme vare
-if (historikk[vareNavn]) {
-historikk[vareNavn].kategori = nyKategori;
-}
-lagreOgVis();
-}
-function visForslag() {
-const tekst = document.getElementById('vareInput').value.trim().toLowerCase();
-const forslagBoks = document.getElementById('liveForslag');
-forslagBoks.innerHTML = '';
-if (!tekst) return;
-const treff = Object.entries(historikk)
-.filter(([navn]) => navn.toLowerCase().includes(tekst) && navn.toLowerCase() !== tekst)
-.sort((a, b) => b[1].antall - a[1].antall)
-.slice(0, 5);
-treff.forEach(([navn]) => {
-const btn = document.createElement('button');
-btn.className = 'suggestion-btn';
-btn.textContent = + ${navn};
-btn.onclick = () => leggTil(navn);
-forslagBoks.appendChild(btn);
-});
-}
-function oppdaterFavoritter() {
-const seksjon = document.getElementById('favorittSeksjon');
-const chipsContainer = document.getElementById('favorittChips');
-chipsContainer.innerHTML = '';
-const toppVarer = Object.entries(historikk)
-.sort((a, b) => b[1].antall - a[1].antall)
-.slice(0, 6);
-if (toppVarer.length === 0) {
-seksjon.style.display = 'none';
-return;
-}
-seksjon.style.display = 'block';
-toppVarer.forEach(([navn]) => {
-const chip = document.createElement('span');
-chip.className = 'chip';
-chip.textContent = + ${navn};
-chip.onclick = () => leggTil(navn);
-chipsContainer.appendChild(chip);
-});
-}
-function byttStatus(index) {
-varer[index].kjopt = !varer[index].kjopt;
-lagreOgVis();
-}
-function endreAntall(index, delta) {
-varer[index].antall = Math.max(1, varer[index].antall + delta);
-lagreOgVis();
-}
-function slett(index) {
-varer.splice(index, 1);
-lagreOgVis();
-}
-function fjernKjopte() {
-varer = varer.filter(v => !v.kjopt);
-lagreOgVis();
-}
-lagreOgVis();
+        const title = document.createElement('div');
+        title.className = 'category-title';
+        title.textContent = kat;
+        container.appendChild(title);
+
+        const ul = document.createElement('ul');
+        gruppeVarer.forEach(vare => {
+          const li = document.createElement('li');
+          if (vare.kjopt) li.classList.add('checked');
+
+          const katValg = KATEGORIER.map(k =>
+            <option value="${k}" ${k === vare.kategori ? 'selected' : ''}>${k}</option>
+          ).join('');
+
+          li.innerHTML = `
+            <label class="checkbox-wrapper">
+              <input type="checkbox" ${vare.kjopt ? 'checked' : ''} onchange="byttStatus(${vare.originalIndex})">
+              <span class="item-name">${vare.navn}</span>
+            </label>
+            <select class="cat-badge" onchange="endreKategori(${vare.originalIndex}, this.value)" title="Flytt kategori">
+              ${katValg}
+            </select>
+            <div class="qty-controls">
+              <button class="qty-btn" onclick="endreAntall(${vare.originalIndex}, -1)">-</button>
+              <span class="qty-num">${vare.antall}</span>
+              <button class="qty-btn" onclick="endreAntall(${vare.originalIndex}, 1)">+</button>
+            </div>
+            <button class="del-btn" onclick="slett(${vare.originalIndex})" title="Slett">✕</button>
+          `;
+          ul.appendChild(li);
+        });
+        container.appendChild(ul);
+      });
+
+      oppdaterFavoritter();
+    }
+
+    function leggTil(valgtNavn) {
+      const raaTekst = (typeof valgtNavn === 'string' ? valgtNavn : vareInput.value).trim();
+      if (!raaTekst) return;
+
+      const navn = raaTekst.charAt(0).toUpperCase() + raaTekst.slice(1);
+      const nokkel = Object.keys(historikk).find(k => k.toLowerCase() === navn.toLowerCase()) || navn;
+      const kategori = gjettKategori(nokkel);
+
+      if (!historikk[nokkel]) {
+        historikk[nokkel] = { antall: 1, kategori };
+      } else {
+        historikk[nokkel].antall += 1;
+        historikk[nokkel].kategori = kategori;
+      }
+
+      const eksisterende = varer.find(v => v.navn.toLowerCase() === nokkel.toLowerCase() && !v.kjopt);
+      if (eksisterende) {
+        eksisterende.antall += 1;
+      } else {
+        varer.push({ navn: nokkel, kategori, antall: 1, kjopt: false });
+      }
+
+      vareInput.value = '';
+      document.getElementById('liveForslag').innerHTML = '';
+      lagreOgVis();
+    }
+
+    function endreKategori(index, nyKategori) {
+      const vareNavn = varer[index].navn;
+      varer[index].kategori = nyKategori;
+      if (historikk[vareNavn]) {
+        historikk[vareNavn].kategori = nyKategori;
+      }
+      lagreOgVis();
+    }
+
+    function visForslag() {
+      const tekst = vareInput.value.trim().toLowerCase();
+      const forslagBoks = document.getElementById('liveForslag');
+      forslagBoks.innerHTML = '';
+      if (!tekst) return;
+
+      const treff = Object.entries(historikk)
+        .filter(([navn]) => navn.toLowerCase().includes(tekst) && navn.toLowerCase() !== tekst)
+        .sort((a, b) => b[1].antall - a[1].antall)
+        .slice(0, 5);
+
+      treff.forEach(([navn]) => {
+        const btn = document.createElement('button');
+        btn.className = 'suggestion-btn';
+        btn.textContent = + ${navn};
+        btn.onclick = () => leggTil(navn);
+        forslagBoks.appendChild(btn);
+      });
+    }
+
+    function oppdaterFavoritter() {
+      const seksjon = document.getElementById('favorittSeksjon');
+      const chipsContainer = document.getElementById('favorittChips');
+      chipsContainer.innerHTML = '';
+
+      const toppVarer = Object.entries(historikk)
+        .sort((a, b) => b[1].antall - a[1].antall)
+        .slice(0, 6);
+
+      if (toppVarer.length === 0) {
+        seksjon.style.display = 'none';
+        return;
+      }
+
+      seksjon.style.display = 'block';
+      toppVarer.forEach(([navn]) => {
+        const chip = document.createElement('span');
+        chip.className = 'chip';
+        chip.textContent = + ${navn};
+        chip.onclick = () => leggTil(navn);
+        chipsContainer.appendChild(chip);
+      });
+    }
+
+    function byttStatus(index) {
+      varer[index].kjopt = !varer[index].kjopt;
+      lagreOgVis();
+    }
+
+    function endreAntall(index, delta) {
+      varer[index].antall = Math.max(1, varer[index].antall + delta);
+      lagreOgVis();
+    }
+
+    function slett(index) {
+      varer.splice(index, 1);
+      lagreOgVis();
+    }
+
+    function fjernKjopte() {
+      varer = varer.filter(v => !v.kjopt);
+      lagreOgVis();
+    }
+
+    addBtn.addEventListener('click', () => leggTil());
+    vareInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        leggTil();
+      }
+    });
+    vareInput.addEventListener('input', visForslag);
+    clearBtn.addEventListener('click', fjernKjopte);
+
+    lagreOgVis();
+  </script>
+</body>
+</html>
