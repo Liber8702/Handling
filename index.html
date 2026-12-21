@@ -272,8 +272,8 @@
       const kjopt = varer.filter(v => v.kjopt).length;
       const prosent = totalt === 0 ? 0 : Math.round((kjopt / totalt) * 100);
       document.getElementById('progressBar').style.width = prosent + '%';
-      document.getElementById('statusText').textContent = ${kjopt} av ${totalt} varer i kurven;
-      document.getElementById('prosentText').textContent = ${prosent}%;
+      document.getElementById('statusText').textContent = `${kjopt} av ${totalt} varer i kurven`;
+      document.getElementById('prosentText').textContent = `${prosent}%`;
 
       KATEGORIER.forEach(kat => {
         const gruppeVarer = varer
@@ -297,7 +297,7 @@
             <option value="${k}" ${k === vare.kategori ? 'selected' : ''}>${k}</option>
           ).join('');
 
-          li.innerHTML = `
+          `li.innerHTML = `
             <label class="checkbox-wrapper">
               <input type="checkbox" ${vare.kjopt ? 'checked' : ''} onchange="byttStatus(${vare.originalIndex})">
               <span class="item-name">${vare.navn}</span>
