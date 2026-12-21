@@ -1,9 +1,11 @@
+
 <!DOCTYPE html>
 <html lang="no">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Min Smarte Handleliste</title>
+
   <style>
     :root {
       --bg: #f3f5f8;
@@ -26,7 +28,10 @@
       }
     }
 
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
+
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
@@ -36,13 +41,44 @@
       padding: 24px 16px 80px;
     }
 
-    header { margin-bottom: 20px; }
-    .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-    h1 { font-size: 1.6rem; margin: 0; }
-    
-    .progress-container { background: var(--border); border-radius: 999px; height: 8px; overflow: hidden; }
-    .progress-bar { background: var(--primary); height: 100%; width: 0%; transition: width 0.3s ease; }
-    .stats { font-size: 0.85rem; color: var(--muted); margin-top: 6px; display: flex; justify-content: space-between; }
+    header {
+      margin-bottom: 20px;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      gap: 8px;
+    }
+
+    h1 {
+      font-size: 1.6rem;
+      margin: 0;
+    }
+
+    .progress-container {
+      background: var(--border);
+      border-radius: 999px;
+      height: 8px;
+      overflow: hidden;
+    }
+
+    .progress-bar {
+      background: var(--primary);
+      height: 100%;
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    .stats {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 6px;
+      display: flex;
+      justify-content: space-between;
+    }
 
     .search-box {
       background: var(--card);
@@ -51,9 +87,15 @@
       box-shadow: 0 4px 12px rgba(0,0,0,0.06);
       margin-bottom: 20px;
     }
-    .input-row { display: flex; gap: 8px; }
+
+    .input-row {
+      display: flex;
+      gap: 8px;
+    }
+
     input[type="text"] {
       flex: 1;
+      min-width: 0;
       background: var(--bg);
       color: var(--text);
       border: 1px solid var(--border);
@@ -62,7 +104,11 @@
       font-size: 16px;
       outline: none;
     }
-    input[type="text"]:focus { border-color: var(--primary); }
+
+    input[type="text"]:focus {
+      border-color: var(--primary);
+    }
+
     button.add-btn {
       background: var(--primary);
       color: white;
@@ -72,10 +118,20 @@
       font-weight: 600;
       font-size: 16px;
       cursor: pointer;
+      white-space: nowrap;
     }
-    button.add-btn:hover { background: var(--primary-hover); }
 
-    .suggestions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    button.add-btn:hover {
+      background: var(--primary-hover);
+    }
+
+    .suggestions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
     .suggestion-btn {
       background: rgba(16, 185, 129, 0.12);
       color: var(--primary);
@@ -86,10 +142,26 @@
       font-weight: 500;
       cursor: pointer;
     }
-    .suggestion-btn:hover { background: var(--primary); color: white; }
 
-    .favorites-label { font-size: 0.75rem; color: var(--muted); margin: 12px 0 6px; display: block; }
-    .chips { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; }
+    .suggestion-btn:hover {
+      background: var(--primary);
+      color: white;
+    }
+
+    .favorites-label {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin: 12px 0 6px;
+      display: block;
+    }
+
+    .chips {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
     .chip {
       background: var(--bg);
       border: 1px solid var(--border);
@@ -100,7 +172,10 @@
       cursor: pointer;
       white-space: nowrap;
     }
-    .chip:hover { border-color: var(--primary); }
+
+    .chip:hover {
+      border-color: var(--primary);
+    }
 
     .category-title {
       font-size: 0.85rem;
@@ -110,7 +185,13 @@
       margin: 22px 0 8px 4px;
       font-weight: 700;
     }
-    ul { list-style: none; padding: 0; margin: 0; }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
     li {
       background: var(--card);
       border: 1px solid var(--border);
@@ -123,11 +204,36 @@
       gap: 8px;
       transition: opacity 0.2s ease;
     }
-    li.checked { opacity: 0.55; }
-    li.checked .item-name { text-decoration: line-through; color: var(--muted); }
 
-    .checkbox-wrapper { display: flex; align-items: center; gap: 12px; flex: 1; cursor: pointer; min-width: 0; }
-    .item-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    li.checked {
+      opacity: 0.55;
+    }
+
+    li.checked .item-name {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    /* Vareinformasjon */
+    .item-info {
+      display: contents;
+    }
+
+    .checkbox-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1;
+      cursor: pointer;
+      min-width: 0;
+    }
+
+    .item-name {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
     input[type="checkbox"] {
       appearance: none;
       width: 24px;
@@ -141,11 +247,13 @@
       flex-shrink: 0;
       transition: all 0.2s ease;
     }
+
     input[type="checkbox"]:checked {
       background: var(--primary);
       border-color: var(--primary);
       transform: scale(1.08);
     }
+
     input[type="checkbox"]:checked::before {
       content: "✓";
       color: white;
@@ -164,7 +272,13 @@
       max-width: 110px;
     }
 
-    .qty-controls { display: flex; align-items: center; gap: 5px; }
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
     .qty-btn {
       background: var(--bg);
       border: 1px solid var(--border);
@@ -175,8 +289,23 @@
       cursor: pointer;
       font-weight: bold;
     }
-    .qty-num { font-size: 0.9rem; min-width: 18px; text-align: center; font-weight: 600; }
-    .del-btn { background: none; border: none; color: var(--danger); font-size: 1.1rem; cursor: pointer; padding: 4px 6px; }
+
+    .qty-num {
+      font-size: 0.9rem;
+      min-width: 18px;
+      text-align: center;
+      font-weight: 600;
+    }
+
+    .del-btn {
+      background: none;
+      border: none;
+      color: var(--danger);
+      font-size: 1.1rem;
+      cursor: pointer;
+      padding: 4px 6px;
+      flex-shrink: 0;
+    }
 
     .clear-btn {
       background: none;
@@ -187,19 +316,127 @@
       font-size: 0.85rem;
       cursor: pointer;
     }
-    .clear-btn:hover { color: var(--danger); border-color: var(--danger); }
+
+    .clear-btn:hover {
+      color: var(--danger);
+      border-color: var(--danger);
+    }
+
+    /* KOMPAKT MOBILVISNING */
+    @media (max-width: 480px) {
+
+      body {
+        padding: 14px 10px 60px;
+      }
+
+      h1 {
+        font-size: 1.4rem;
+      }
+
+      li {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto auto;
+        grid-template-areas: "info quantity delete";
+        align-items: center;
+        gap: 8px;
+        padding: 9px 10px;
+        min-height: 58px;
+      }
+
+      .item-info {
+        grid-area: info;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 3px;
+        min-width: 0;
+      }
+
+      .checkbox-wrapper {
+        width: 100%;
+        flex: none;
+        gap: 9px;
+      }
+
+      .item-name {
+        white-space: normal;
+        overflow-wrap: anywhere;
+        font-size: 0.94rem;
+        line-height: 1.2;
+      }
+
+      .cat-badge {
+        max-width: calc(100% - 32px);
+        width: auto;
+        margin-left: 33px;
+        padding: 0;
+        border: none;
+        background: transparent;
+        font-size: 0.68rem;
+        color: var(--muted);
+      }
+
+      .qty-controls {
+        grid-area: quantity;
+        gap: 5px;
+      }
+
+      .qty-btn {
+        width: 28px;
+        height: 28px;
+        font-size: 1rem;
+      }
+
+      .qty-num {
+        min-width: 16px;
+        font-size: 0.85rem;
+      }
+
+      .del-btn {
+        grid-area: delete;
+        font-size: 0.95rem;
+        padding: 4px;
+      }
+
+      .category-title {
+        margin-top: 18px;
+      }
+
+      .clear-btn {
+        font-size: 0.78rem;
+        padding: 6px 9px;
+      }
+
+      .search-box {
+        padding: 10px;
+      }
+
+      input[type="text"] {
+        padding: 12px;
+      }
+
+      button.add-btn {
+        padding: 0 14px;
+        font-size: 14px;
+      }
+    }
   </style>
 </head>
+
 <body>
 
   <header>
     <div class="top-bar">
       <h1>🛒 Handleliste</h1>
-      <button class="clear-btn" id="clearBtn" type="button">Rydd avkryssede</button>
+      <button class="clear-btn" id="clearBtn" type="button">
+        Rydd avkryssede
+      </button>
     </div>
+
     <div class="progress-container">
       <div class="progress-bar" id="progressBar"></div>
     </div>
+
     <div class="stats">
       <span id="statusText">0 av 0 varer i kurven</span>
       <span id="prosentText">0%</span>
@@ -207,17 +444,31 @@
   </header>
 
   <div class="search-box">
+
     <div class="input-row">
-      <input type="text" id="vareInput" placeholder="Skriv inn vare (f.eks. laks, blåbær)..." autocomplete="off">
-      <button class="add-btn" id="addBtn" type="button">Legg til</button>
+      <input
+        type="text"
+        id="vareInput"
+        placeholder="Skriv inn vare (f.eks. laks, blåbær)..."
+        autocomplete="off"
+      >
+
+      <button class="add-btn" id="addBtn" type="button">
+        Legg til
+      </button>
     </div>
+
     <div id="liveForslag" class="suggestions"></div>
+
     <div id="favorittSeksjon" style="display:none;">
       <span class="favorites-label">Ofte handlet av deg:</span>
       <div id="favorittChips" class="chips"></div>
     </div>
+
   </div>
+
   <div id="listeContainer"></div>
+
   <script>
     const KATEGORIER = [
       "🥩 Fisk og kjøtt",
@@ -231,53 +482,123 @@
     ];
 
     const ORDBOK = {
-      "🥩 Fisk og kjøtt": ["kylling", "kjøttdeig", "karbonadedeig", "laks", "torsk", "sei", "ørret", "reker", "bacon", "skinke", "pølse", "biff", "kotelett", "svin", "storfe", "lam", "fiskekake", "fiskepudding", "makrell", "tunfisk", "leverpostei", "salami", "servelat", "kalkun"],
-      "🥦 Grønnsaker": ["agurk", "tomat", "potet", "løk", "hvitløk", "gulrot", "salat", "paprika", "avokado", "brokkoli", "blomkål", "spinat", "squash", "aubergine", "sopp", "champignon", "mais", "purre", "selleri", "ingefær", "chili", "kål", "sukkererter", "reddik"],
-      "🍎 Frukt": ["eple", "banan", "appelsin", "pære", "druer", "kiwi", "mango", "ananas", "melon", "vannmelon", "klementin", "mandarin", "sitron", "lime", "fersken", "nektarin", "plomme"],
-      "🫐 Bær": ["jordbær", "blåbær", "bringebær", "bjørnebær", "rips", "solbær", "tyttebær", "multe", "tranebær"],
-      "🥛 Meieri": ["melk", "ost", "hvitost", "brunost", "smør", "margarin", "yoghurt", "rømme", "fløte", "kremfløte", "matfløte", "skyr", "kesam", "cottage cheese", "kefir", "biola", "creme fraiche"],
-      "🍕 Halvfabrikata": ["pizza", "grandiosa", "lasagne", "fiskegrateng", "pytt i panne", "ferdigrett", "suppe", "posesuppe", "gryterett", "toro", "nudler", "pommes frites", "vårruller", "nuggets", "burgere", "taco", "ferdig"],
-      "🍫 Godteri/kos": ["sjokolade", "godteri", "smågodt", "potetgull", "chips", "is", "iskrem", "kjeks", "kake", "bolle", "brus", "cola", "pepsi", "fanta", "solo", "snop", "lakris", "vingummi", "popcorn", "nøtter", "ostepop", "kvikk lunsj"]
+      "🥩 Fisk og kjøtt": [
+        "kylling", "kjøttdeig", "karbonadedeig", "laks", "torsk",
+        "sei", "ørret", "reker", "bacon", "skinke", "pølse",
+        "biff", "kotelett", "svin", "storfe", "lam", "fiskekake",
+        "fiskepudding", "makrell", "tunfisk", "leverpostei",
+        "salami", "servelat", "kalkun"
+      ],
+
+      "🥦 Grønnsaker": [
+        "agurk", "tomat", "potet", "løk", "hvitløk", "gulrot",
+        "salat", "paprika", "avokado", "brokkoli", "blomkål",
+        "spinat", "squash", "aubergine", "sopp", "champignon",
+        "mais", "purre", "selleri", "ingefær", "chili", "kål",
+        "sukkererter", "reddik"
+      ],
+
+      "🍎 Frukt": [
+        "eple", "banan", "appelsin", "pære", "druer", "kiwi",
+        "mango", "ananas", "melon", "vannmelon", "klementin",
+        "mandarin", "sitron", "lime", "fersken", "nektarin", "plomme"
+      ],
+
+      "🫐 Bær": [
+        "jordbær", "blåbær", "bringebær", "bjørnebær",
+        "rips", "solbær", "tyttebær", "multe", "tranebær"
+      ],
+
+      "🥛 Meieri": [
+        "melk", "ost", "hvitost", "brunost", "smør", "margarin",
+        "yoghurt", "rømme", "fløte", "kremfløte", "matfløte",
+        "skyr", "kesam", "cottage cheese", "kefir", "biola",
+        "creme fraiche"
+      ],
+
+      "🍕 Halvfabrikata": [
+        "pizza", "grandiosa", "lasagne", "fiskegrateng",
+        "pytt i panne", "ferdigrett", "suppe", "posesuppe",
+        "gryterett", "toro", "nudler", "pommes frites",
+        "vårruller", "nuggets", "burgere", "taco", "ferdig"
+      ],
+
+      "🍫 Godteri/kos": [
+        "sjokolade", "godteri", "smågodt", "potetgull", "chips",
+        "is", "iskrem", "kjeks", "kake", "bolle", "brus",
+        "cola", "pepsi", "fanta", "solo", "snop", "lakris",
+        "vingummi", "popcorn", "nøtter", "ostepop", "kvikk lunsj"
+      ]
     };
 
-    let varer = JSON.parse(localStorage.getItem('minHandlelisteV2')) || [];
-    let historikk = JSON.parse(localStorage.getItem('vareHistorikkV2')) || {};
+    let varer = JSON.parse(
+      localStorage.getItem('minHandlelisteV2')
+    ) || [];
+
+    let historikk = JSON.parse(
+      localStorage.getItem('vareHistorikkV2')
+    ) || {};
 
     const vareInput = document.getElementById('vareInput');
     const addBtn = document.getElementById('addBtn');
     const clearBtn = document.getElementById('clearBtn');
 
     function gjettKategori(navn) {
-      const lagretNokkel = Object.keys(historikk).find(k => k.toLowerCase() === navn.toLowerCase());
+      const lagretNokkel = Object.keys(historikk).find(
+        k => k.toLowerCase() === navn.toLowerCase()
+      );
+
       if (lagretNokkel && historikk[lagretNokkel].kategori) {
         return historikk[lagretNokkel].kategori;
       }
+
       const tekst = navn.toLowerCase();
+
       for (const [kategori, nokkelord] of Object.entries(ORDBOK)) {
         if (nokkelord.some(ord => tekst.includes(ord))) {
           return kategori;
         }
       }
+
       return "📦 Misc";
     }
 
     function lagreOgVis() {
-      localStorage.setItem('minHandlelisteV2', JSON.stringify(varer));
-      localStorage.setItem('vareHistorikkV2', JSON.stringify(historikk));
+      localStorage.setItem(
+        'minHandlelisteV2',
+        JSON.stringify(varer)
+      );
+
+      localStorage.setItem(
+        'vareHistorikkV2',
+        JSON.stringify(historikk)
+      );
 
       const container = document.getElementById('listeContainer');
       container.innerHTML = '';
 
       const totalt = varer.length;
       const kjopt = varer.filter(v => v.kjopt).length;
-      const prosent = totalt === 0 ? 0 : Math.round((kjopt / totalt) * 100);
-      document.getElementById('progressBar').style.width = prosent + '%';
-      document.getElementById('statusText').textContent = `${kjopt} av ${totalt} varer i kurven`;
-      document.getElementById('prosentText').textContent = `${prosent}%`;
+      const prosent = totalt === 0
+        ? 0
+        : Math.round((kjopt / totalt) * 100);
+
+      document.getElementById('progressBar').style.width =
+        prosent + '%';
+
+      document.getElementById('statusText').textContent =
+        `${kjopt} av ${totalt} varer i kurven`;
+
+      document.getElementById('prosentText').textContent =
+        `${prosent}%`;
 
       KATEGORIER.forEach(kat => {
+
         const gruppeVarer = varer
-          .map((v, index) => ({ ...v, originalIndex: index }))
+          .map((v, index) => ({
+            ...v,
+            originalIndex: index
+          }))
           .filter(v => v.kategori === kat)
           .sort((a, b) => a.kjopt - b.kjopt);
 
@@ -289,31 +610,70 @@
         container.appendChild(title);
 
         const ul = document.createElement('ul');
-        gruppeVarer.forEach(vare => {
-          const li = document.createElement('li');
-          if (vare.kjopt) li.classList.add('checked');
 
-         const katValg = KATEGORIER.map(k =>
-  `<option value="${k}" ${k === vare.kategori ? 'selected' : ''}>${k}</option>`
-).join('');
+        gruppeVarer.forEach(vare => {
+
+          const li = document.createElement('li');
+
+          if (vare.kjopt) {
+            li.classList.add('checked');
+          }
+
+          const katValg = KATEGORIER.map(k =>
+            `<option value="${k}" ${
+              k === vare.kategori ? 'selected' : ''
+            }>${k}</option>`
+          ).join('');
 
           li.innerHTML = `
-            <label class="checkbox-wrapper">
-              <input type="checkbox" ${vare.kjopt ? 'checked' : ''} onchange="byttStatus(${vare.originalIndex})">
-              <span class="item-name">${vare.navn}</span>
-            </label>
-            <select class="cat-badge" onchange="endreKategori(${vare.originalIndex}, this.value)" title="Flytt kategori">
-              ${katValg}
-            </select>
-            <div class="qty-controls">
-              <button class="qty-btn" onclick="endreAntall(${vare.originalIndex}, -1)">-</button>
-              <span class="qty-num">${vare.antall}</span>
-              <button class="qty-btn" onclick="endreAntall(${vare.originalIndex}, 1)">+</button>
+            <div class="item-info">
+
+              <label class="checkbox-wrapper">
+                <input
+                  type="checkbox"
+                  ${vare.kjopt ? 'checked' : ''}
+                  onchange="byttStatus(${vare.originalIndex})"
+                >
+                <span class="item-name">${vare.navn}</span>
+              </label>
+
+              <select
+                class="cat-badge"
+                onchange="endreKategori(${vare.originalIndex}, this.value)"
+                title="Trykk for å endre kategori"
+              >
+                ${katValg}
+              </select>
+
             </div>
-            <button class="del-btn" onclick="slett(${vare.originalIndex})" title="Slett">✕</button>
+
+            <div class="qty-controls">
+              <button
+                class="qty-btn"
+                onclick="endreAntall(${vare.originalIndex}, -1)"
+                type="button"
+              >−</button>
+
+              <span class="qty-num">${vare.antall}</span>
+
+              <button
+                class="qty-btn"
+                onclick="endreAntall(${vare.originalIndex}, 1)"
+                type="button"
+              >+</button>
+            </div>
+
+            <button
+              class="del-btn"
+              onclick="slett(${vare.originalIndex})"
+              title="Slett"
+              type="button"
+            >✕</button>
           `;
+
           ul.appendChild(li);
         });
+
         container.appendChild(ul);
       });
 
@@ -321,64 +681,109 @@
     }
 
     function leggTil(valgtNavn) {
-      const raaTekst = (typeof valgtNavn === 'string' ? valgtNavn : vareInput.value).trim();
+      const raaTekst = (
+        typeof valgtNavn === 'string'
+          ? valgtNavn
+          : vareInput.value
+      ).trim();
+
       if (!raaTekst) return;
 
-      const navn = raaTekst.charAt(0).toUpperCase() + raaTekst.slice(1);
-      const nokkel = Object.keys(historikk).find(k => k.toLowerCase() === navn.toLowerCase()) || navn;
+      const navn =
+        raaTekst.charAt(0).toUpperCase() +
+        raaTekst.slice(1);
+
+      const nokkel = Object.keys(historikk).find(
+        k => k.toLowerCase() === navn.toLowerCase()
+      ) || navn;
+
       const kategori = gjettKategori(nokkel);
 
       if (!historikk[nokkel]) {
-        historikk[nokkel] = { antall: 1, kategori };
+        historikk[nokkel] = {
+          antall: 1,
+          kategori
+        };
       } else {
         historikk[nokkel].antall += 1;
         historikk[nokkel].kategori = kategori;
       }
 
-      const eksisterende = varer.find(v => v.navn.toLowerCase() === nokkel.toLowerCase() && !v.kjopt);
+      const eksisterende = varer.find(
+        v =>
+          v.navn.toLowerCase() === nokkel.toLowerCase() &&
+          !v.kjopt
+      );
+
       if (eksisterende) {
         eksisterende.antall += 1;
       } else {
-        varer.push({ navn: nokkel, kategori, antall: 1, kjopt: false });
+        varer.push({
+          navn: nokkel,
+          kategori,
+          antall: 1,
+          kjopt: false
+        });
       }
 
       vareInput.value = '';
+
       document.getElementById('liveForslag').innerHTML = '';
+
       lagreOgVis();
     }
 
     function endreKategori(index, nyKategori) {
       const vareNavn = varer[index].navn;
+
       varer[index].kategori = nyKategori;
+
       if (historikk[vareNavn]) {
         historikk[vareNavn].kategori = nyKategori;
       }
+
       lagreOgVis();
     }
 
     function visForslag() {
       const tekst = vareInput.value.trim().toLowerCase();
-      const forslagBoks = document.getElementById('liveForslag');
+
+      const forslagBoks =
+        document.getElementById('liveForslag');
+
       forslagBoks.innerHTML = '';
+
       if (!tekst) return;
 
       const treff = Object.entries(historikk)
-        .filter(([navn]) => navn.toLowerCase().includes(tekst) && navn.toLowerCase() !== tekst)
+        .filter(
+          ([navn]) =>
+            navn.toLowerCase().includes(tekst) &&
+            navn.toLowerCase() !== tekst
+        )
         .sort((a, b) => b[1].antall - a[1].antall)
         .slice(0, 5);
 
       treff.forEach(([navn]) => {
         const btn = document.createElement('button');
+
         btn.className = 'suggestion-btn';
         btn.textContent = `+ ${navn}`;
+        btn.type = 'button';
+
         btn.onclick = () => leggTil(navn);
+
         forslagBoks.appendChild(btn);
       });
     }
 
     function oppdaterFavoritter() {
-      const seksjon = document.getElementById('favorittSeksjon');
-      const chipsContainer = document.getElementById('favorittChips');
+      const seksjon =
+        document.getElementById('favorittSeksjon');
+
+      const chipsContainer =
+        document.getElementById('favorittChips');
+
       chipsContainer.innerHTML = '';
 
       const toppVarer = Object.entries(historikk)
@@ -391,11 +796,15 @@
       }
 
       seksjon.style.display = 'block';
+
       toppVarer.forEach(([navn]) => {
         const chip = document.createElement('span');
+
         chip.className = 'chip';
         chip.textContent = `+ ${navn}`;
+
         chip.onclick = () => leggTil(navn);
+
         chipsContainer.appendChild(chip);
       });
     }
@@ -406,7 +815,11 @@
     }
 
     function endreAntall(index, delta) {
-      varer[index].antall = Math.max(1, varer[index].antall + delta);
+      varer[index].antall = Math.max(
+        1,
+        varer[index].antall + delta
+      );
+
       lagreOgVis();
     }
 
@@ -421,16 +834,21 @@
     }
 
     addBtn.addEventListener('click', () => leggTil());
+
     vareInput.addEventListener('keydown', (e) => {
       if (e.key === 'Enter') {
         e.preventDefault();
         leggTil();
       }
     });
+
     vareInput.addEventListener('input', visForslag);
+
     clearBtn.addEventListener('click', fjernKjopte);
 
     lagreOgVis();
+
   </script>
+
 </body>
 </html>
