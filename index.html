@@ -195,7 +195,7 @@
   <header>
     <div class="top-bar">
       <h1>🛒 Handleliste</h1>
-      <button class="clear-btn" id="clearBtn">Rydd avkryssede</button>
+      <button class="clear-btn" id="clearBtn" type="button">Rydd avkryssede</button>
     </div>
     <div class="progress-container">
       <div class="progress-bar" id="progressBar"></div>
@@ -209,7 +209,7 @@
   <div class="search-box">
     <div class="input-row">
       <input type="text" id="vareInput" placeholder="Skriv inn vare (f.eks. laks, blåbær)..." autocomplete="off">
-      <button class="add-btn" id="addBtn">Legg til</button>
+      <button class="add-btn" id="addBtn" type="button">Legg til</button>
     </div>
     <div id="liveForslag" class="suggestions"></div>
     <div id="favorittSeksjon" style="display:none;">
@@ -294,10 +294,10 @@
           if (vare.kjopt) li.classList.add('checked');
 
           const katValg = KATEGORIER.map(k =>
-            <option value="${k}" ${k === vare.kategori ? 'selected' : ''}>${k}</option>
+            `<option value="${k}" ${k === vare.kategori ? 'selected' : ''}>${k}</option>`
           ).join('');
 
-          `li.innerHTML = `
+          li.innerHTML = `
             <label class="checkbox-wrapper">
               <input type="checkbox" ${vare.kjopt ? 'checked' : ''} onchange="byttStatus(${vare.originalIndex})">
               <span class="item-name">${vare.navn}</span>
@@ -370,7 +370,7 @@
       treff.forEach(([navn]) => {
         const btn = document.createElement('button');
         btn.className = 'suggestion-btn';
-        btn.textContent = + ${navn};
+        btn.textContent = `+ ${navn}`;
         btn.onclick = () => leggTil(navn);
         forslagBoks.appendChild(btn);
       });
@@ -394,7 +394,7 @@
       toppVarer.forEach(([navn]) => {
         const chip = document.createElement('span');
         chip.className = 'chip';
-        chip.textContent = + ${navn};
+        chip.textContent = `+ ${navn}`;
         chip.onclick = () => leggTil(navn);
         chipsContainer.appendChild(chip);
       });
