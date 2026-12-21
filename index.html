@@ -293,9 +293,9 @@
           const li = document.createElement('li');
           if (vare.kjopt) li.classList.add('checked');
 
-          const katValg = KATEGORIER.map(k =>
-            `<option value="${k}" ${k === vare.kategori ? 'selected' : ''}>${k}</option>`
-          ).join('');
+         const katValg = KATEGORIER.map(k =>
+  `<option value="${k}" ${k === vare.kategori ? 'selected' : ''}>${k}</option>`
+).join('');
 
           li.innerHTML = `
             <label class="checkbox-wrapper">
